@@ -2,7 +2,7 @@ const axios = require('axios');
 const { log, setAuthToken } = require('logging_middleware');
 
 // Configuration
-const API_URL = 'http://20.244.56.144/evaluation-service/notifications';
+const API_URL = 'http://4.224.186.213/evaluation-service/notifications';
 // The Auth Token should be passed as an environment variable or command line argument
 const AUTH_TOKEN = process.env.AUTH_TOKEN;
 

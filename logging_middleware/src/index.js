@@ -2,7 +2,7 @@ const axios = require('axios');
 
 // Configuration - Update these values after registration
 const CONFIG = {
-  LOG_API_URL: 'http://20.244.56.144/evaluation-service/log',
+  LOG_API_URL: 'http://4.224.186.213/evaluation-service/log',
   AUTH_TOKEN: process.env.AUTH_TOKEN || '',
 };
 

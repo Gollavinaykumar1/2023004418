@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_BASE_URL = 'http://20.244.56.144/evaluation-service';
+const API_BASE_URL = 'http://4.224.186.213/evaluation-service';
 // Fallback to empty string if env is not set yet
 const getAuthToken = () => import.meta.env.VITE_AUTH_TOKEN || localStorage.getItem('AUTH_TOKEN') || '';
 
