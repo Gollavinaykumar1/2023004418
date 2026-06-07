@@ -1,12 +1,10 @@
 import React from 'react';
-
 const FILTER_OPTIONS = [
   { label: 'All', value: '', icon: '📋' },
   { label: 'Event', value: 'Event', icon: '📅' },
   { label: 'Result', value: 'Result', icon: '📊' },
   { label: 'Placement', value: 'Placement', icon: '💼' },
 ];
-
 function NotificationFilter({ activeType, onTypeChange }) {
   return (
     <div className="filter-container">
@@ -27,5 +25,4 @@ function NotificationFilter({ activeType, onTypeChange }) {
     </div>
   );
 }
-
 export default NotificationFilter;

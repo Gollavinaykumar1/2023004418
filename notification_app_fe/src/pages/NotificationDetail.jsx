@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { useParams, useLocation, useNavigate } from 'react-router-dom';
 import { markAsViewed } from '../hooks/useNotifications';
-
 function getTypeColor(type) {
   const t = (type || '').toLowerCase();
   if (t === 'placement') return '#10b981';
@@ -9,7 +8,6 @@ function getTypeColor(type) {
   if (t === 'event') return '#f59e0b';
   return '#8b5cf6';
 }
-
 function getTypeIcon(type) {
   const t = (type || '').toLowerCase();
   if (t === 'placement') return '💼';
@@ -17,7 +15,6 @@ function getTypeIcon(type) {
   if (t === 'event') return '📅';
   return '📌';
 }
-
 function formatFullDate(timestamp) {
   if (!timestamp) return 'N/A';
   try {
@@ -35,19 +32,16 @@ function formatFullDate(timestamp) {
     return timestamp;
   }
 }
-
 function NotificationDetail() {
   const { id } = useParams();
   const location = useLocation();
   const navigate = useNavigate();
   const notification = location.state?.notification;
-
   useEffect(() => {
     if (id) {
       markAsViewed(id);
     }
   }, [id]);
-
   if (!notification) {
     return (
       <div className="page-container">
@@ -62,9 +56,7 @@ function NotificationDetail() {
       </div>
     );
   }
-
   const typeColor = getTypeColor(notification.type);
-
   return (
     <div className="page-container">
       <button className="back-btn" onClick={() => navigate(-1)}>
@@ -73,7 +65,6 @@ function NotificationDetail() {
         </svg>
         Back
       </button>
-
       <div className="detail-card" style={{ '--type-color': typeColor }}>
         <div className="detail-header">
           <span
@@ -89,10 +80,8 @@ function NotificationDetail() {
               (notification.type || 'Unknown').slice(1).toLowerCase()}
           </span>
         </div>
-
         <div className="detail-body">
           <h2 className="detail-message">{notification.message}</h2>
-
           <div className="detail-meta">
             <div className="meta-item">
               <span className="meta-label">Notification ID</span>
@@ -118,5 +107,4 @@ function NotificationDetail() {
     </div>
   );
 }
-
 export default NotificationDetail;

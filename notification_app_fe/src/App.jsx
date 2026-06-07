@@ -1,10 +1,8 @@
 import { Routes, Route, Link, useLocation } from 'react-router-dom';
 import AllNotifications from './pages/AllNotifications';
 import PriorityNotifications from './pages/PriorityNotifications';
-
 function App() {
   const location = useLocation();
-
   return (
     <div className="app-container">
       <nav className="navbar">
@@ -26,7 +24,6 @@ function App() {
           </div>
         </div>
       </nav>
-
       <main className="main-content">
         <Routes>
           <Route path="/" element={<AllNotifications />} />
@@ -36,5 +33,4 @@ function App() {
     </div>
   );
 }
-
 export default App;

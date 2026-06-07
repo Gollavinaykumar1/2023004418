@@ -1,5 +1,4 @@
 import React from 'react';
-
 function Pagination({ currentPage, onPageChange, hasData }) {
   return (
     <div className="pagination">
@@ -29,5 +28,4 @@ function Pagination({ currentPage, onPageChange, hasData }) {
     </div>
   );
 }
-
 export default Pagination;

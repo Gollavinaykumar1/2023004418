@@ -1,7 +1,6 @@
 import React from 'react';
 import { useNotifications } from '../hooks/useNotifications';
 import NotificationCard from '../components/NotificationCard';
-
 const AllNotifications = () => {
   const { 
     notifications, 
@@ -13,9 +12,7 @@ const AllNotifications = () => {
     setType,
     markAsViewed
   } = useNotifications(1, 'All');
-
   const filterTypes = ['All', 'Placement', 'Result', 'Event'];
-
   if (error) {
     return (
       <div className="empty-state">
@@ -25,14 +22,12 @@ const AllNotifications = () => {
       </div>
     );
   }
-
   return (
     <div>
       <header className="page-header">
         <h2 className="page-title">All Notifications</h2>
         <p className="page-subtitle">Stay updated with campus events, results, and placements.</p>
       </header>
-
       <div className="filters">
         {filterTypes.map(t => (
           <button
@@ -44,7 +39,6 @@ const AllNotifications = () => {
           </button>
         ))}
       </div>
-
       {loading ? (
         <div className="loading-state">
           <div className="spinner"></div>
@@ -65,7 +59,6 @@ const AllNotifications = () => {
               />
             ))}
           </div>
-
           <div className="pagination">
             <button 
               className="btn-page" 
@@ -78,7 +71,7 @@ const AllNotifications = () => {
             <button 
               className="btn-page"
               onClick={() => setPage(p => p + 1)}
-              disabled={notifications.length < 10} // Assuming 10 is page size
+              disabled={notifications.length < 10} 
             >
               Next
             </button>
@@ -88,5 +81,4 @@ const AllNotifications = () => {
     </div>
   );
 };
-
 export default AllNotifications;
